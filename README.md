@@ -33,3 +33,7 @@ python3 -m http.server 8000
 ```
 
 > O simulador gera uma estimativa simplificada para planejamento; não substitui a cotação oficial.
+
+## Outros sites neste repositório
+
+- [`ano-novo/`](ano-novo/) — site da festa "Ano Novo das Imolas" (presença, bebidas, comidas, fotos e sugestões). Tem README próprio e não altera o site da Trivvo.
