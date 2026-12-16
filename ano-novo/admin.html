@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Painel da festa | Ano Novo das Imolas</title>
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#23106b">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bagel+Fat+One&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="admin">
+  <p class="demo-banner" id="demo-banner" hidden>Modo demonstração: o painel mostra só os dados deste aparelho e abre sem senha. Configure o Supabase em config.js para proteger o acesso.</p>
+
+  <header class="container admin-header">
+    <h1>Painel da festa</h1>
+    <div class="admin-actions">
+      <a href="index.html">Ver o site</a>
+      <button type="button" class="btn-remove" id="sair" hidden>Sair</button>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <!-- ========== LOGIN ========== -->
+    <section class="panel login cor-amarelo" id="login" hidden>
+      <h2>Entrar</h2>
+      <p class="panel-lead">Área só do organizador.</p>
+      <form id="form-login" novalidate>
+        <div class="field">
+          <label for="login-email">E-mail</label>
+          <input id="login-email" type="email" autocomplete="username" required>
+        </div>
+        <div class="field">
+          <label for="login-senha">Senha</label>
+          <input id="login-senha" type="password" autocomplete="current-password" required>
+        </div>
+        <p class="form-error" role="alert" hidden></p>
+        <button type="submit" class="btn btn-lg btn-block">Entrar</button>
+      </form>
+    </section>
+
+    <!-- ========== PAINEL ========== -->
+    <div id="painel" hidden>
+      <div class="tabs admin-tabs" role="tablist" aria-label="Dados da festa">
+        <button class="tab cor-amarelo" role="tab" id="tab-bebidas" data-aba="bebidas" aria-controls="conteudo-admin">Bebidas</button>
+        <button class="tab cor-rosa" role="tab" id="tab-presencas" data-aba="presencas" aria-controls="conteudo-admin">Presenças</button>
+        <button class="tab cor-rosa" role="tab" id="tab-convidados" data-aba="convidados" aria-controls="conteudo-admin">Convidados</button>
+        <button class="tab cor-verde" role="tab" id="tab-comidas" data-aba="comidas" aria-controls="conteudo-admin">Comidas</button>
+        <button class="tab cor-laranja" role="tab" id="tab-sugestoes" data-aba="sugestoes" aria-controls="conteudo-admin">Sugestões</button>
+        <button class="tab cor-azul" role="tab" id="tab-fotos" data-aba="fotos" aria-controls="conteudo-admin">Fotos</button>
+      </div>
+
+      <section class="panel" id="conteudo-admin" role="tabpanel" tabindex="0">
+        <h2 id="aba-titulo"></h2>
+
+        <div class="toolbar">
+          <div class="field">
+            <label for="busca">Pesquisar</label>
+            <input id="busca" type="search" autocomplete="off" placeholder="Nome, produto, mensagem…">
+          </div>
+          <div class="field">
+            <label for="filtro">Mostrar</label>
+            <select id="filtro"></select>
+          </div>
+          <div class="toolbar-actions">
+            <button type="button" class="btn" id="exportar">Exportar CSV</button>
+            <button type="button" class="btn btn-ghost" id="atualizar">Atualizar</button>
+          </div>
+        </div>
+
+        <p class="count" id="contagem" role="status"></p>
+        <p class="form-error" id="erro-admin" role="alert" hidden></p>
+        <div id="resultado"></div>
+      </section>
+    </div>
+  </main>
+
+  <script src="config.js"></script>
+  <script src="dados.js"></script>
+  <script src="admin.js"></script>
+</body>
+</html>

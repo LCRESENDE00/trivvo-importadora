@@ -1,0 +1,274 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ano Novo das Imolas</title>
+  <meta name="description" content="Confirme presença, diga o que vai levar, monte a lista de bebidas e mande suas fotos do Ano Novo das Imolas.">
+  <meta name="theme-color" content="#23106b">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Ano Novo das Imolas">
+  <meta property="og:description" content="Confirme presença e ajude a organizar a virada.">
+  <meta property="og:locale" content="pt_BR">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bagel+Fat+One&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+
+  <p class="demo-banner" id="demo-banner" hidden>Modo demonstração: os envios ficam só neste aparelho e ainda não chegam ao organizador.</p>
+
+  <!-- ========== TOPO ========== -->
+  <header class="hero">
+    <div class="confetti" id="confetti" aria-hidden="true"></div>
+    <div class="container hero-inner">
+      <h1 class="hero-title"><span>Ano Novo</span> <span>das Imolas</span></h1>
+      <p class="hero-lead">Bora organizar a virada juntos: confirma presença, conta o que vai levar e manda suas fotos.</p>
+
+      <div class="countdown" id="countdown" role="timer" aria-label="Contagem regressiva para a virada">
+        <div class="count-tile"><strong id="cd-dias">–</strong><span>dias</span></div>
+        <div class="count-tile"><strong id="cd-horas">–</strong><span>horas</span></div>
+        <div class="count-tile"><strong id="cd-min">–</strong><span>min</span></div>
+        <div class="count-tile"><strong id="cd-seg">–</strong><span>seg</span></div>
+      </div>
+      <p class="countdown-done" id="countdown-done" hidden>Feliz Ano Novo!</p>
+
+      <dl class="party-info" id="party-info">
+        <div><dt>Quando</dt><dd id="festa-quando"></dd></div>
+        <div><dt>Onde</dt><dd id="festa-onde"></dd></div>
+      </dl>
+      <p class="party-note" id="festa-recado" hidden></p>
+
+      <a href="#presenca" class="btn btn-lg hero-cta">Confirmar presença</a>
+    </div>
+  </header>
+
+  <main id="conteudo" class="container" data-tabs>
+
+    <!-- ========== ABAS ========== -->
+    <div class="tabs" role="tablist" aria-label="Seções da festa">
+      <button class="tab cor-amarelo" role="tab" id="tab-bebidas" aria-controls="bebidas" aria-selected="true"><span aria-hidden="true">🍾</span>Bebidas</button>
+      <button class="tab cor-rosa" role="tab" id="tab-presenca" aria-controls="presenca" aria-selected="false" tabindex="-1"><span aria-hidden="true">🙋</span>Presença</button>
+      <button class="tab cor-verde" role="tab" id="tab-comidas" aria-controls="comidas" aria-selected="false" tabindex="-1"><span aria-hidden="true">🍲</span>Comidas</button>
+      <button class="tab cor-azul" role="tab" id="tab-fotos" aria-controls="fotos" aria-selected="false" tabindex="-1"><span aria-hidden="true">📸</span>Fotos</button>
+      <button class="tab cor-laranja" role="tab" id="tab-sugestoes" aria-controls="sugestoes" aria-selected="false" tabindex="-1"><span aria-hidden="true">💡</span>Sugestões</button>
+      <button class="tab cor-lilas" role="tab" id="tab-premiacao" aria-controls="premiacao" aria-selected="false" tabindex="-1"><span aria-hidden="true">🏆</span>Premiação</button>
+    </div>
+
+    <!-- ========== 1. BEBIDAS ========== -->
+    <section class="panel cor-amarelo" id="bebidas" role="tabpanel" aria-labelledby="tab-bebidas" tabindex="0">
+      <h2>Bebidas</h2>
+      <p class="panel-lead">Dá uma olhada nas lojas, monta sua lista e envia. O organizador junta os pedidos de todo mundo e faz uma compra só.</p>
+
+      <h3>Onde consultar</h3>
+      <ul class="stores" id="lojas"></ul>
+
+      <div class="flow">
+        <h3>Monte sua lista</h3>
+        <form id="form-item" novalidate>
+          <div class="field">
+            <label for="item-produto">Nome do produto</label>
+            <input id="item-produto" name="produto" type="text" maxlength="120" required autocomplete="off" placeholder="Ex.: espumante brut 750 ml">
+          </div>
+          <div class="field field-sm">
+            <label for="item-quantidade">Quantidade</label>
+            <input id="item-quantidade" name="quantidade" type="number" inputmode="numeric" min="1" max="999" value="1" required>
+          </div>
+          <div class="field">
+            <label for="item-observacao">Observação <span class="optional">(opcional)</span></label>
+            <input id="item-observacao" name="observacao" type="text" maxlength="300" autocomplete="off" placeholder="Ex.: bem gelada, qualquer marca">
+          </div>
+          <div class="field">
+            <label for="item-link">Link do produto <span class="optional">(opcional)</span></label>
+            <input id="item-link" name="link" type="url" inputmode="url" maxlength="500" autocomplete="off" placeholder="https://">
+          </div>
+          <button type="submit" class="btn btn-ghost btn-block">Adicionar à lista</button>
+        </form>
+
+        <form id="form-bebidas" novalidate>
+          <h3 id="titulo-lista-bebidas">Sua lista</h3>
+          <ul class="cart" id="lista-bebidas" aria-labelledby="titulo-lista-bebidas"></ul>
+          <p class="empty" id="lista-bebidas-vazia">Sua lista está vazia. Adicione a primeira bebida aí em cima.</p>
+
+          <div class="field">
+            <label for="bebidas-nome">Seu nome</label>
+            <input id="bebidas-nome" name="nome" type="text" maxlength="80" required autocomplete="name">
+          </div>
+          <p class="form-error" role="alert" hidden></p>
+          <button type="submit" class="btn btn-lg btn-block">Enviar bebidas</button>
+          <p class="hint">Enviar não compra nada: só manda sua lista para o organizador.</p>
+        </form>
+      </div>
+
+      <div class="done" hidden tabindex="-1">
+        <h3>Bebidas enviadas!</h3>
+        <p class="done-text"></p>
+        <button type="button" class="btn btn-ghost" data-again>Enviar mais bebidas</button>
+      </div>
+    </section>
+
+    <!-- ========== 2. PRESENÇA ========== -->
+    <section class="panel cor-rosa" id="presenca" role="tabpanel" aria-labelledby="tab-presenca" tabindex="0" hidden>
+      <h2>Presença e convidados</h2>
+      <p class="panel-lead">Conta pra gente se você vem e quem vem com você.</p>
+
+      <div class="flow">
+        <form id="form-presenca" novalidate>
+          <div class="field">
+            <label for="presenca-nome">Seu nome</label>
+            <input id="presenca-nome" name="nome" type="text" maxlength="80" required autocomplete="name">
+          </div>
+
+          <fieldset class="field choice">
+            <legend>Você vai à festa?</legend>
+            <label class="choice-option"><input type="radio" name="vai" value="sim" required><span>Vou!</span></label>
+            <label class="choice-option"><input type="radio" name="vai" value="nao"><span>Não vou conseguir</span></label>
+          </fieldset>
+
+          <div id="bloco-convidados" hidden>
+            <h3>Quem vem com você?</h3>
+            <p class="notice">O telefone é opcional. Se você informar, ele será usado só para o organizador adicionar a pessoa ao grupo de WhatsApp da festa, manualmente. Peça a autorização dela antes e marque a caixa de confirmação.</p>
+            <ul class="guests" id="lista-convidados"></ul>
+            <button type="button" class="btn btn-ghost btn-block" id="adicionar-convidado">Adicionar convidado</button>
+          </div>
+
+          <p class="form-error" role="alert" hidden></p>
+          <button type="submit" class="btn btn-lg btn-block">Enviar presença</button>
+        </form>
+      </div>
+
+      <div class="done" hidden tabindex="-1">
+        <h3>Presença enviada!</h3>
+        <p class="done-text"></p>
+        <button type="button" class="btn btn-ghost" data-again>Enviar outra resposta</button>
+      </div>
+    </section>
+
+    <!-- ========== 3. COMIDAS ========== -->
+    <section class="panel cor-verde" id="comidas" role="tabpanel" aria-labelledby="tab-comidas" tabindex="0" hidden>
+      <h2>Comidas</h2>
+      <p class="panel-lead">Escreve o que você pretende levar. A lista aí embaixo ajuda a ninguém repetir o prato.</p>
+
+      <div class="flow">
+        <form id="form-comida" novalidate>
+          <div class="field">
+            <label for="comida-nome">Seu nome</label>
+            <input id="comida-nome" name="nome" type="text" maxlength="80" required autocomplete="name">
+            <p class="hint">Seu nome aparece na lista para a galera se organizar.</p>
+          </div>
+          <div class="field">
+            <label for="comida-comida">O que você vai levar?</label>
+            <input id="comida-comida" name="comida" type="text" maxlength="120" required autocomplete="off" placeholder="Ex.: salpicão">
+            <p class="hint dup-hint" id="comida-repetida" hidden></p>
+          </div>
+          <div class="field">
+            <label for="comida-detalhe">Quantidade ou observação <span class="optional">(opcional)</span></label>
+            <input id="comida-detalhe" name="detalhe" type="text" maxlength="200" autocomplete="off" placeholder="Ex.: 1 travessa grande, sem passas">
+          </div>
+          <p class="form-error" role="alert" hidden></p>
+          <button type="submit" class="btn btn-lg btn-block">Enviar comida</button>
+        </form>
+      </div>
+
+      <div class="done" hidden tabindex="-1">
+        <h3>Comida enviada!</h3>
+        <p class="done-text"></p>
+        <button type="button" class="btn btn-ghost" data-again>Enviar outra comida</button>
+      </div>
+
+      <h3 id="titulo-lista-comidas">O que já vai ter</h3>
+      <p class="empty" id="comidas-estado" role="status">Carregando a lista…</p>
+      <ul class="food-list" id="lista-comidas" aria-labelledby="titulo-lista-comidas"></ul>
+    </section>
+
+    <!-- ========== 4. FOTOS ========== -->
+    <section class="panel cor-azul" id="fotos" role="tabpanel" aria-labelledby="tab-fotos" tabindex="0" hidden>
+      <h2>Fotos</h2>
+      <p class="panel-lead">Manda os melhores registros da virada.</p>
+
+      <div class="flow">
+        <form id="form-fotos" novalidate>
+          <div class="field">
+            <label for="fotos-arquivos" class="file-pick">
+              <span class="file-pick-title">Escolher fotos</span>
+              <span class="file-pick-rules" id="fotos-regras"></span>
+            </label>
+            <input class="visually-hidden" id="fotos-arquivos" type="file" accept="image/jpeg,image/png,image/webp" multiple aria-describedby="fotos-regras">
+          </div>
+          <ul class="previews" id="previas-fotos" aria-label="Fotos escolhidas, ainda não enviadas"></ul>
+          <div class="field">
+            <label for="fotos-nome">Seu nome <span class="optional">(opcional)</span></label>
+            <input id="fotos-nome" name="nome" type="text" maxlength="80" autocomplete="name">
+          </div>
+          <p class="notice">Nada é enviado até você tocar em “Enviar fotos”. Só mande imagens que você tem autorização para compartilhar, inclusive de quem aparece nelas. As fotos entram na galeria depois que o organizador aprovar.</p>
+          <p class="form-error" role="alert" hidden></p>
+          <button type="submit" class="btn btn-lg btn-block">Enviar fotos</button>
+        </form>
+      </div>
+
+      <div class="done" hidden tabindex="-1">
+        <h3>Fotos enviadas!</h3>
+        <p class="done-text"></p>
+        <button type="button" class="btn btn-ghost" data-again>Enviar mais fotos</button>
+      </div>
+
+      <h3 id="titulo-galeria">Galeria</h3>
+      <p class="empty" id="galeria-estado" role="status">Carregando a galeria…</p>
+      <ul class="gallery" id="galeria" aria-labelledby="titulo-galeria"></ul>
+    </section>
+
+    <!-- ========== 5. SUGESTÕES ========== -->
+    <section class="panel cor-laranja" id="sugestoes" role="tabpanel" aria-labelledby="tab-sugestoes" tabindex="0" hidden>
+      <h2>Sugestões</h2>
+      <p class="panel-lead">Tem ideia de música, brincadeira ou qualquer coisa pra festa? Manda aqui.</p>
+
+      <div class="flow">
+        <form id="form-sugestao" novalidate>
+          <div class="field">
+            <label for="sugestao-mensagem">Sua sugestão</label>
+            <textarea id="sugestao-mensagem" name="mensagem" rows="5" maxlength="1000" required></textarea>
+          </div>
+          <div class="field">
+            <label for="sugestao-nome">Seu nome <span class="optional">(opcional)</span></label>
+            <input id="sugestao-nome" name="nome" type="text" maxlength="80" autocomplete="name">
+          </div>
+          <p class="form-error" role="alert" hidden></p>
+          <button type="submit" class="btn btn-lg btn-block">Enviar sugestão</button>
+        </form>
+      </div>
+
+      <div class="done" hidden tabindex="-1">
+        <h3>Sugestão enviada!</h3>
+        <p class="done-text"></p>
+        <button type="button" class="btn btn-ghost" data-again>Enviar outra sugestão</button>
+      </div>
+    </section>
+
+    <!-- ========== 6. PREMIAÇÃO ========== -->
+    <section class="panel cor-lilas" id="premiacao" role="tabpanel" aria-labelledby="tab-premiacao" tabindex="0" hidden>
+      <h2>Premiação das 3 Pessoas do Ano</h2>
+      <p class="panel-lead">Três pessoas serão escolhidas como as Pessoas do Ano. O organizador entrega os brindes aos campeões depois da festa.</p>
+
+      <h3>Como vai funcionar</h3>
+      <p id="premiacao-como"></p>
+
+      <h3>Campeões</h3>
+      <ul class="winners" id="vencedores"></ul>
+    </section>
+  </main>
+
+  <footer class="site-footer container">
+    <p>Ano Novo das Imolas</p>
+    <a href="admin.html">Área do organizador</a>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="config.js"></script>
+  <script src="dados.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
